@@ -5,7 +5,7 @@ class MembershipsController < ApplicationController
   helper_method :sort_column, :sort_direction, :mooring_sort_column
 
   def index
-    @status_options = %w[Accepted Active Associate Honorary Inactive Life Resigned Senior]
+    @status_options = %w[Accepted Active Associate Honorary Inactive Life Resigned/Deceased Senior]
     params[:status] ||= [ "Active", "Associate", "Honorary", "Life", "Senior" ]
     @memberships = filter_memberships(params)
     @memberships = @memberships.order(sort_column => sort_direction.to_sym)
@@ -276,6 +276,10 @@ class MembershipsController < ApplicationController
 
   def filter_memberships(params)
     @memberships = Membership.all
+    if params[:status].include?("Resigned/Deceased")
+      params[:status].delete("Resigned/Deceased")
+      params[:status].concat([ "Resigned", "Deceased" ])
+    end
     save_params
     @memberships = @memberships.since(params[:since], params[:operator]) if params[:since].present?
     @memberships = @memberships.lastname(params[:lastname]) if params[:lastname].present?
