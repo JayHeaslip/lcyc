@@ -154,7 +154,7 @@ class PersonTest < ActiveSupport::TestCase
     assert_equal expected_hash, @person.email_hash
   end
 
-  test "partner returns the matching spouse/partner full name" do
+  test "partner returns the matching spouse/partner person" do
     @person.save!
     partner = Person.create!(
       FirstName: "Jane",
@@ -164,9 +164,20 @@ class PersonTest < ActiveSupport::TestCase
       Committee1: "Social"
     )
 
-    assert_equal "Jane Doe", @person.send(:partner)
-    assert_equal "bob boblast", partner.send(:partner)
+    assert_equal partner, @person.partner
+    assert_equal @person, partner.partner
   end
+
+  test "partner returns nil when no matching counterpart exists" do
+    @person.save!
+    assert_nil @person.partner
+  end
+
+test "partner returns nil when MemberType is neither Member nor Partner" do
+  @person.update!(MemberType: "Junior")
+
+  assert_nil @person.partner
+end
 
   test "remove_profile_picture purges attached picture when set to 1" do
     @person.save!

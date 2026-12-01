@@ -51,7 +51,9 @@
               <div class="bg-light text-muted px-3 py-2 rounded fw-medium small">Partner</div>
             </div>
             <div class="col-8 col-md-9">
-              <div class="py-2 text-dark fw-semibold"><%= @person.partner %></div>
+              <div class="py-2 text-dark fw-semibold">
+		<%= partner_link(@person) %>
+	      </div>
             </div>
           </div>
         </div>

@@ -154,11 +154,8 @@ class Person < ApplicationRecord
 
     return nil unless target_type
 
-    partner_person = membership.people.find_by(MemberType: target_type)
-    return nil unless partner_person
-
-    "#{partner_person.FirstName} #{partner_person.LastName}".strip
-end
+    membership&.people&.where&.not(id: id)&.find_by(MemberType: target_type)
+  end
 
   private
 
