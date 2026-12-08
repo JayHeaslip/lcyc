@@ -7,7 +7,7 @@
       <div class="col">
         <div class="card h-100 text-center shadow-sm">
           <% if boat.photo.attached? %>
-            <%= image_tag boat.photo.variant(resize_to_fill: [300, 300]), 
+            <%= image_tag boat.photo.variant(resize_to_fill: [300, 300], sharpen: "0x1"), 
                           class: "card-img-top object-fit-cover", 
                           style: "height: 180px;", 
                           alt: boat.try(:name) || "Photo" %>

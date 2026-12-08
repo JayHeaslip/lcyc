@@ -3,7 +3,7 @@ require "test_helper"
 
 class SsoControllerTest < ActionDispatch::IntegrationTest
   setup do
-    @secret = "test_sso_secret_key_12345"
+    @secret = "d12b848c0873c1a9758ecea9621b6f32a15aa37d0282f3de0f31aeda4c154d3a"
     @role = Role.find_or_create_by!(name: "Member")
   end
 
@@ -131,7 +131,7 @@ class SsoControllerTest < ActionDispatch::IntegrationTest
 
   test "should redirect to root on decode error (invalid key or tampered token)" do
     payload = { email: "hacker@example.com" }
-    token = generate_jwt(payload, "wrong_secret_key")
+    token = generate_jwt(payload, "eaa550175ab397c4c51708adcd56b3749ec640c2908fe6f3d3d122685586a5d4")
 
     Rails.application.credentials.stub(:rails_sso_secret, @secret) do
       get sso_login_url(token: token)

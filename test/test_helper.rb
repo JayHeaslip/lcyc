@@ -4,6 +4,8 @@ require File.expand_path("../../config/environment", __FILE__)
 require "rails/test_help"
 require "minitest/mock"
 
+JWT.configuration.decode.enforce_hmac_key_length = true
+
 if ENV["COVERAGE"]
   SimpleCov.start do
     add_filter "/test/"

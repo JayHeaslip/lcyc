@@ -135,6 +135,7 @@ class Person < ApplicationRecord
   def display_photo
     profile_picture.variant(
       resize_to_limit: [ 400, 400 ],
+      sharpen: "0x1",
       format: :jpeg,
       quality: 85)&.processed
   end
