@@ -4,6 +4,9 @@ lock "~> 3.20.0"
 set :application, "lcyc"
 set :repo_url, "https://github.com/JayHeaslip/lcyc.git"
 set :log_level, :info
+set :ssh_options, {
+  kex: %w[curve25519-sha256 curve25519-sha256@libssh.org ecdh-sha2-nistp256]
+}
 
 # Default branch is :master
 # ask :branch, `git rev-parse --abbrev-ref HEAD`.chomp

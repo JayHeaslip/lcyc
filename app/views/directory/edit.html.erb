@@ -50,7 +50,7 @@
               </div>
               <div class="col-8 col-md-9">
                 <input type="text"
-                       value="<%= @person.partner %>"
+                       value="<%= "#{@person.partner&.FirstName} #{@person.partner&.LastName}" %>"
                        class="form-control py-2 bg-light"
                        readonly>
               </div>
