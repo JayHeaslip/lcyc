@@ -34,6 +34,7 @@ BOG:
   - MembershipsController_labels
   - MembershipsController_show
   - MembershipsController_spreadsheets
+  - MissionControlController_ensure_admin
   - MooringsController_index
   - MooringsController_unassigned
   - PeopleController_show

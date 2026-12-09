@@ -128,4 +128,36 @@ class QuickbooksControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_path
     assert_equal "Generating invoices, check quickbooks in about 15 minutes", flash[:notice]
   end
+
+  test "oauth callback saves tokens and redirects on successful token exchange" do
+    get connect_quickbooks_path
+    matching_state = session[:state]
+
+    fake_token = Data.define(:access_token, :refresh_token, :expires_in).new(
+      access_token: "new_access_token",
+      refresh_token: "new_refresh_token",
+      expires_in: 3600
+    )
+
+    mock_client = Minitest::Mock.new
+    mock_client.expect :redirect_uri=, nil, [ String ]
+    mock_client.expect :authorization_code=, nil, [ "valid_code" ]
+    mock_client.expect :access_token!, fake_token
+
+    ::QB_OAUTH2_CONSUMER.stub :dup, mock_client do
+      get new_quickbook_path, params: {
+            code: "valid_code",
+            state: matching_state,
+            realmId: @config.realm_id
+          }
+    end
+
+    assert mock_client.verify
+    assert_redirected_to invoices_quickbooks_path
+    assert_equal "QuickBooks connected successfully.", flash[:notice]
+
+    saved_config = QuickbooksConfig.find_by!(realm_id: @config.realm_id)
+    assert_equal "new_access_token", saved_config.access_token
+    assert_equal "new_refresh_token", saved_config.refresh_token
+  end
 end

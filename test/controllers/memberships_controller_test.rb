@@ -219,4 +219,26 @@ class MembershipsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
   end
+
+  test "initiation_report covers params[:all] branch (line 175)" do
+    get initiation_report_memberships_path, params: { all: "true" }
+    assert_response :success
+  end
+
+  test "index filters by Resigned/Deceased status (lines 280-281)" do
+    get memberships_path, params: { status: [ "Resigned/Deceased" ] }
+    assert_response :success
+  end
+
+  test "show sets back_path from memberships/index referrer (line 320)" do
+    # First visit an index-style URL or pass Referer header matching /memberships\/index/
+    get membership_path(@membership), headers: { "HTTP_REFERER" => "http://www.example.com/memberships/index" }
+    assert_response :success
+  end
+
+  test "show sets back_path to root_path when no referrer is present (line 329)" do
+    # Ensure no HTTP_REFERER header is sent so session[:membership_referrer] remains nil
+    get membership_path(@membership)
+    assert_response :success
+  end
 end

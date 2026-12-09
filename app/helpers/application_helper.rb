@@ -17,10 +17,6 @@ module ApplicationHelper
     nil
   end
 
-  def app_revision
-    GIT_REVISION
-  end
-
   def short_app_revision
     GIT_REVISION == "development" ? "dev" : GIT_REVISION[0..6]
   end
